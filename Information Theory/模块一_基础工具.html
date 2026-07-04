@@ -235,7 +235,7 @@ $$I(X;Y)=H(Y)-H(Y\mid X)=1-H(p).$$
 
 <h4>交叉熵 = 熵 + KL</h4>
 <div class="box key">
-<div class="formula">$$ H(p,q)=-\sum_x p(x)\log q(x)=\underbrace{H(p)}_{\text{真实最优}}+\underbrace{D(p\Vert q)}_{\text{用错分布的罚款}} $$</div>
+<div class="formula">$$ CE(p|q)=-\sum_x p(x)\log q(x)=\underbrace{H(p)}_{\text{真实最优}}+\underbrace{D(p\Vert q)}_{\text{用错分布的罚款}} $$</div>
 <p style="margin-bottom:0">这就是机器学习里 cross-entropy loss 的来历：最小化交叉熵 = 最小化 $D(p\Vert q)$ = 让模型 $q$ 逼近真实 $p$。信息论和深度学习在这里接上了。</p>
 </div>
 
