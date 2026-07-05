@@ -105,6 +105,7 @@ main {
 }
 .chapter-nav a,
 .tool-strip button,
+.tool-link,
 .card-actions a,
 #copySummary {
   min-height: 38px;
@@ -167,6 +168,7 @@ textarea {
 .meta-grid article,
 .index-card,
 .homework-card,
+.detail-entry,
 .topic-card,
 .formula-card,
 .qa-card,
@@ -217,6 +219,95 @@ li + li { margin-top: 6px; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+.focus-section { margin: 0 0 8px; }
+.focus-grid {
+  display: grid;
+  gap: 14px;
+}
+.focus-card {
+  border: 1px solid #c9d8d0;
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.focus-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: #f7fbf8;
+}
+.focus-num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.focus-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.focus-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+.concept-box {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.concept-box strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--green);
+  font-size: 13px;
+}
+.concept-box p:last-child,
+.concept-box ul:last-child {
+  margin-bottom: 0;
+}
+.example-box {
+  border-color: #e7c9a3;
+  background: #fffaf2;
+}
+.diagram {
+  margin: 0 14px 14px;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfdfb;
+}
+.diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+.diagram figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
 .formula-card,
 .qa-card { padding: 14px; }
 .formula-name {
@@ -239,6 +330,189 @@ code {
   padding: 14px 16px;
 }
 .warning-box li::marker { color: var(--amber); }
+.detail-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 8px;
+  padding: 16px;
+  border-color: #c9d8d0;
+  background: #f7fbf8;
+}
+.detail-entry h2 { margin: 0 0 6px; }
+.detail-entry a,
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  padding: 8px 12px;
+  font-weight: 800;
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.detail-toc {
+  position: sticky;
+  top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.detail-toc h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.detail-toc a {
+  display: block;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+.detail-main { min-width: 0; }
+.detail-card {
+  margin-bottom: 18px;
+  overflow: hidden;
+  border: 1px solid #c9d8d0;
+  border-radius: 8px;
+  background: var(--white);
+}
+.detail-card-head {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: #f7fbf8;
+}
+.detail-card-head > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.detail-card-head h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.detail-card-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 16px;
+}
+.detail-grid h3,
+.example-strip h3 {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 14px;
+}
+.detail-grid p,
+.example-strip p {
+  margin-bottom: 0;
+}
+.example-strip {
+  margin: 0 16px 16px;
+  padding: 12px;
+  border-left: 4px solid #e7c9a3;
+  background: #fffaf2;
+}
+.detail-diagram { margin-top: 0; }
+.detail-table-wrap {
+  margin: 0 16px 16px;
+}
+.detail-table-wrap h4,
+.interactive-head h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  background: #fff;
+}
+th, td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+th {
+  background: var(--soft);
+  color: #1d3d2a;
+  font-weight: 900;
+}
+tr:last-child td { border-bottom: 0; }
+.interactive-box {
+  margin: 0 16px 16px;
+  padding: 14px;
+  border: 1px solid #c9d8d0;
+  border-radius: 8px;
+  background: #f7fbf8;
+}
+.interactive-head p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.calc-grid label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+.calc-grid input {
+  min-height: 38px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font: inherit;
+}
+.calc-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 800;
+}
+.wide-diagram { min-width: 820px; }
 .qa-card { padding: 0; overflow: hidden; }
 .qa-answer {
   display: none;
@@ -308,15 +582,21 @@ code {
 @media (max-width: 900px) {
   .topbar,
   .layout,
+  .detail-layout,
+  .detail-entry,
   .meta-grid,
   .index-grid,
   .homework-grid,
   .formula-grid,
-  .qa-grid {
+  .qa-grid,
+  .concept-grid,
+  .detail-grid,
+  .calc-grid {
     grid-template-columns: 1fr;
   }
   .progress-panel { width: 100%; }
   .side-panel { position: static; }
+  .detail-toc { position: static; }
   .index-card { grid-template-columns: 1fr; }
   .card-actions { flex-direction: row; flex-wrap: wrap; }
 }
@@ -330,8 +610,8 @@ code {
       <p>以三次作业为主线，串起第1-7章知识点和期末回忆版题型。</p>
     </div>
     <div class="progress-panel">
-      <strong>7</strong>
-      <span>章节总结页</span>
+      <strong>7 + 4</strong>
+      <span>总结页 + 详细页</span>
     </div>
   </header>
 
@@ -353,6 +633,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter1-summary.html">总结页</a>
+        
         <a href="chapter1-interactive.html">原交互页</a>
       </div>
     </article>
@@ -365,6 +646,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter2-summary.html">总结页</a>
+        
         <a href="chapter2-interactive.html">原交互页</a>
       </div>
     </article>
@@ -377,6 +659,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter3-summary.html">总结页</a>
+        <a href="chapter3-detail.html">详细介绍</a>
         <a href="chapter3-interactive.html">原交互页</a>
       </div>
     </article>
@@ -389,6 +672,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter4-summary.html">总结页</a>
+        <a href="chapter4-detail.html">详细介绍</a>
         
       </div>
     </article>
@@ -401,6 +685,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter5-summary.html">总结页</a>
+        <a href="chapter5-detail.html">详细介绍</a>
         
       </div>
     </article>
@@ -413,6 +698,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter6-summary.html">总结页</a>
+        <a href="chapter6-detail.html">详细介绍</a>
         
       </div>
     </article>
@@ -425,6 +711,7 @@ code {
       </div>
       <div class="card-actions">
         <a href="chapter7-summary.html">总结页</a>
+        
         
       </div>
     </article>
